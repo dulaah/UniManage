@@ -1,0 +1,161 @@
+﻿@model UniManage.Models.Course
+@{
+    ViewData["Title"] = "Course Details"; ViewData["Active"] = "Courses";
+}
+
+<div class="page-header d-flex justify-content-between align-items-start">
+    <div>
+        <h1>@Model.Title</h1>
+        <span class="badge me-2" style="background:#ede9fe;color:#5b21b6">@Model.Code</span>
+        <span class="badge" style="background:#d1fae5;color:#065f46">@Model.Credits Credits</span>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-md-8">
+
+        
+        <div class="card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Course Information</h5>
+            <p class="text-muted">@Model.Description</p>
+            <div class="row g-2">
+                <div class="col-6">
+                    <small class="text-muted d-block">Lecturer</small>
+                    <span class="fw-semibold">@Model.Lecturer?.FullName</span>
+                </div>
+                <div class="col-6">
+                    <small class="text-muted d-block">Prerequisite</small>
+                    <span class="fw-semibold">@(Model.Prerequisite ?? "None")</span>
+                </div>
+                <div class="col-6">
+                    <small class="text-muted d-block">Enrollment</small>
+                    <span class="fw-semibold">@Model.Enrollments.Count / @Model.MaxEnrollment students</span>
+                </div>
+                <div class="col-6">
+                    <small class="text-muted d-block">Created</small>
+                    <span class="fw-semibold">@Model.CreatedAt.ToString("dd MMM yyyy")</span>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Enrolled Students (@Model.Enrollments.Count)</h5>
+            @if (!Model.Enrollments.Any())
+            {
+                <p class="text-muted">No students enrolled yet.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Enrolled</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var e in Model.Enrollments)
+                            {
+                                <tr>
+                                    <td>@e.Student?.FullName</td>
+                                    <td>@e.Student?.Email</td>
+                                    <td>@e.EnrolledAt.ToString("dd MMM yyyy")</td>
+                                    <td><span class="badge bg-success">@e.Status</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        @* {{-- Assignments --}}*@
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">Assignments (@Model.Assignments.Count)</h5>
+            @if (!Model.Assignments.Any())
+            {
+                <p class="text-muted">No assignments created yet.</p>
+            }
+            else
+            {
+                @foreach (var a in Model.Assignments)
+                {
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <div>
+                            <div class="fw-semibold">@a.Title</div>
+                            <small class="text-muted">Max marks: @a.MaxMarks</small>
+                        </div>
+                        <span class="badge @(a.Deadline < DateTime.Now ? "bg-danger" : "bg-primary")">
+                            @a.Deadline.ToString("dd MMM yyyy")
+                        </span>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="col-md-4">
+      
+        @if (User.IsInRole("Lecturer"))
+        {
+            <div class="card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Upload Material</h5>
+                <form asp-action="UploadMaterial" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="courseId" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Title</label>
+                        <input name="title" class="form-control" placeholder="e.g. Week 1 Slides" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">File</label>
+                        <input name="file" type="file" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-upload me-2"></i>Upload
+                    </button>
+                </form>
+            </div>
+        }
+
+  
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">Course Materials (@Model.Materials.Count)</h5>
+            @if (!Model.Materials.Any())
+            {
+                <p class="text-muted small">No materials uploaded yet.</p>
+            }
+            else
+            {
+                @foreach (var m in Model.Materials)
+                {
+                    <div class="d-flex align-items-center gap-2 py-2 border-bottom">
+                        <i class="bi bi-file-earmark text-primary fs-5"></i>
+                        <div class="flex-grow-1 overflow-hidden">
+                            <div class="fw-semibold small text-truncate">@m.Title</div>
+                            <small class="text-muted">@m.OriginalFileName</small>
+                        </div>
+                        <a href="@m.FilePath" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-download"></i>
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

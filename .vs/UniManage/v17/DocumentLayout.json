@@ -1,0 +1,845 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\LMU\\AD CW2\\UniManage\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\course\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\course\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\dashboard\\lecturerdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\dashboard\\lecturerdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\controllers\\coursecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\controllers\\coursecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\assignment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\assignment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\report\\lecturerreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\report\\lecturerreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\controllers\\messagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\controllers\\messagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\message\\compose.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\message\\compose.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\message\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\message\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\report\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\report\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\course\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\course\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\course\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\course\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\course\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\course\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\dashboard\\admindashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\dashboard\\admindashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\assignment\\submit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\assignment\\submit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\assignment\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\assignment\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\assignment\\myassignments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\assignment\\myassignments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\controllers\\assignmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\controllers\\assignmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\models\\assignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\models\\assignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\controllers\\enrollmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\controllers\\enrollmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\assignment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\assignment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\assignment\\grade.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\assignment\\grade.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\migrations\\20260522165211_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\migrations\\20260522165211_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\message\\read.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\message\\read.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\enrollment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\enrollment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\enrollment\\myenrollments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\enrollment\\myenrollments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\enrollment\\browse.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\enrollment\\browse.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\dashboard\\studentdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\dashboard\\studentdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\unimanage.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\unimanage.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\models\\coursematerial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\models\\coursematerial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\models\\submission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\models\\submission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\models\\enrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\models\\enrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|d:\\lmu\\ad cw2\\unimanage\\unimanage\\migrations\\20260524161020_addassignmentbrief.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1304290D-57EC-49A7-B3A3-5F8900BDE1F1}|UniManage\\UniManage.csproj|solutionrelative:unimanage\\migrations\\20260524161020_addassignmentbrief.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 10,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CourseController.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\CourseController.cs",
+              "RelativeDocumentMoniker": "UniManage\\Controllers\\CourseController.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\CourseController.cs",
+              "RelativeToolTip": "UniManage\\Controllers\\CourseController.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAowAsAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T17:34:19.843Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "UniManage\\Controllers\\AdminController.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "UniManage\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T18:26:48.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "UniManage\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "UniManage\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAgwC8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:56:27.756Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LecturerReport.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Report\\LecturerReport.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Report\\LecturerReport.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Report\\LecturerReport.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Report\\LecturerReport.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACUAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-23T16:16:38.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Create.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Assignment\\Create.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Create.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Assignment\\Create.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEAAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:58:55.827Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Report\\Index.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Report\\Index.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Report\\Index.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Report\\Index.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAFUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T18:27:25.835Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Course\\Index.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Course\\Index.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Course\\Index.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Course\\Index.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:38:13.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Course\\Edit.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Course\\Edit.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Course\\Edit.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Course\\Edit.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAEYAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:39:12.229Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Course\\Details.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Course\\Details.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Course\\Details.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Course\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:39:32.331Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ReportController.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\ReportController.cs",
+              "RelativeDocumentMoniker": "UniManage\\Controllers\\ReportController.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\ReportController.cs",
+              "RelativeToolTip": "UniManage\\Controllers\\ReportController.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAqwJAAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T18:26:03.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MessageController.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\MessageController.cs",
+              "RelativeDocumentMoniker": "UniManage\\Controllers\\MessageController.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\MessageController.cs",
+              "RelativeToolTip": "UniManage\\Controllers\\MessageController.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAIwGUAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T18:26:29.918Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LecturerDashboard.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Dashboard\\LecturerDashboard.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Dashboard\\LecturerDashboard.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Dashboard\\LecturerDashboard.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Dashboard\\LecturerDashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:11:51.8Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Compose.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Message\\Compose.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Message\\Compose.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Message\\Compose.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Message\\Compose.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T18:28:52.436Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Message\\Index.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Message\\Index.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Message\\Index.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Message\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T18:28:26.5Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Details.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Assignment\\Details.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Details.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Assignment\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:59:15.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Submit.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Submit.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Assignment\\Submit.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Submit.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Assignment\\Submit.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAADIAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T18:00:03.164Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Users.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Admin\\Users.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Admin\\Users.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Admin\\Users.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Admin\\Users.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T18:30:41.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "MyAssignments.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\MyAssignments.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Assignment\\MyAssignments.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\MyAssignments.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Assignment\\MyAssignments.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAFMAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:59:33.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Course\\Create.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Course\\Create.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Course\\Create.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Course\\Create.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:38:45.188Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAF8AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:10:01.523Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Program.cs",
+              "RelativeDocumentMoniker": "UniManage\\Program.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Program.cs",
+              "RelativeToolTip": "UniManage\\Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACwAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:50:36.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "20260524161020_AddAssignmentBrief.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Migrations\\20260524161020_AddAssignmentBrief.cs",
+              "RelativeDocumentMoniker": "UniManage\\Migrations\\20260524161020_AddAssignmentBrief.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Migrations\\20260524161020_AddAssignmentBrief.cs",
+              "RelativeToolTip": "UniManage\\Migrations\\20260524161020_AddAssignmentBrief.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-24T16:10:20.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AdminDashboard.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Dashboard\\AdminDashboard.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Dashboard\\AdminDashboard.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Dashboard\\AdminDashboard.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Dashboard\\AdminDashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:11:26.843Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "AssignmentController.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\AssignmentController.cs",
+              "RelativeDocumentMoniker": "UniManage\\Controllers\\AssignmentController.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\AssignmentController.cs",
+              "RelativeToolTip": "UniManage\\Controllers\\AssignmentController.cs",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAuwHQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T17:57:23.381Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "EnrollmentController.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\EnrollmentController.cs",
+              "RelativeDocumentMoniker": "UniManage\\Controllers\\EnrollmentController.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\EnrollmentController.cs",
+              "RelativeToolTip": "UniManage\\Controllers\\EnrollmentController.cs",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAowJsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T17:47:17.874Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "AppDbContextModelSnapshot.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "UniManage\\Migrations\\AppDbContextModelSnapshot.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeToolTip": "UniManage\\Migrations\\AppDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAgwAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-24T15:42:45.857Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ApplicationUser.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\ApplicationUser.cs",
+              "RelativeDocumentMoniker": "UniManage\\Models\\ApplicationUser.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\ApplicationUser.cs",
+              "RelativeToolTip": "UniManage\\Models\\ApplicationUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:45:41.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "UniManage\\Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "UniManage\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwDYAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:57:14.86Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Assignment.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Assignment.cs",
+              "RelativeDocumentMoniker": "UniManage\\Models\\Assignment.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Assignment.cs",
+              "RelativeToolTip": "UniManage\\Models\\Assignment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:47:38.448Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Index.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Assignment\\Index.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Index.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Assignment\\Index.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACEAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:58:28.501Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Grade.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Grade.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Assignment\\Grade.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Assignment\\Grade.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Assignment\\Grade.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADUAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T18:00:23.957Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "20260522165211_InitialCreate.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Migrations\\20260522165211_InitialCreate.cs",
+              "RelativeDocumentMoniker": "UniManage\\Migrations\\20260522165211_InitialCreate.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Migrations\\20260522165211_InitialCreate.cs",
+              "RelativeToolTip": "UniManage\\Migrations\\20260522165211_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:52:11.616Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAEUAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:04:48.927Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Read.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Message\\Read.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Message\\Read.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Message\\Read.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Message\\Read.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAAAkwDsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T18:29:19.696Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Enrollment\\Index.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Enrollment\\Index.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Enrollment\\Index.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Enrollment\\Index.cshtml",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwCsAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:49:35.952Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "MyEnrollments.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Enrollment\\MyEnrollments.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Enrollment\\MyEnrollments.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Enrollment\\MyEnrollments.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Enrollment\\MyEnrollments.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:49:12.276Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Browse.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Enrollment\\Browse.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Enrollment\\Browse.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Enrollment\\Browse.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Enrollment\\Browse.cshtml",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAAAHYAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:48:45.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "StudentDashboard.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Dashboard\\StudentDashboard.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Dashboard\\StudentDashboard.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Dashboard\\StudentDashboard.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Dashboard\\StudentDashboard.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAEgAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:12:32.956Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "UniManage\\Views\\Account\\Register.cshtml",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "UniManage\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIIAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-22T17:10:32.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\ViewModels\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "UniManage\\ViewModels\\RegisterViewModel.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\ViewModels\\RegisterViewModel.cs",
+              "RelativeToolTip": "UniManage\\ViewModels\\RegisterViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:55:28.897Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "UniManage\\ViewModels\\LoginViewModel.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "UniManage\\ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:54:41.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\appsettings.json",
+              "RelativeDocumentMoniker": "UniManage\\appsettings.json",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\appsettings.json",
+              "RelativeToolTip": "UniManage\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-22T16:50:46.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "SeedData.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Data\\SeedData.cs",
+              "RelativeDocumentMoniker": "UniManage\\Data\\SeedData.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Data\\SeedData.cs",
+              "RelativeToolTip": "UniManage\\Data\\SeedData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:50:18.397Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "UniManage\\Data\\AppDbContext.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "UniManage\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAA2wCgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:49:53.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Message.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Message.cs",
+              "RelativeDocumentMoniker": "UniManage\\Models\\Message.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Message.cs",
+              "RelativeToolTip": "UniManage\\Models\\Message.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAIwA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:48:41.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "CourseMaterial.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\CourseMaterial.cs",
+              "RelativeDocumentMoniker": "UniManage\\Models\\CourseMaterial.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\CourseMaterial.cs",
+              "RelativeToolTip": "UniManage\\Models\\CourseMaterial.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:48:23.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Submission.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Submission.cs",
+              "RelativeDocumentMoniker": "UniManage\\Models\\Submission.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Submission.cs",
+              "RelativeToolTip": "UniManage\\Models\\Submission.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAIwBEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:47:54.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Enrollment.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Enrollment.cs",
+              "RelativeDocumentMoniker": "UniManage\\Models\\Enrollment.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Enrollment.cs",
+              "RelativeToolTip": "UniManage\\Models\\Enrollment.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:47:17.656Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Course.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Course.cs",
+              "RelativeDocumentMoniker": "UniManage\\Models\\Course.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\Course.cs",
+              "RelativeToolTip": "UniManage\\Models\\Course.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAIwBQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:46:53.431Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "UniManage\\Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "UniManage\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-22T16:45:31.04Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "UniManage.csproj",
+              "DocumentMoniker": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\UniManage.csproj",
+              "RelativeDocumentMoniker": "UniManage\\UniManage.csproj",
+              "ToolTip": "D:\\LMU\\AD CW2\\UniManage\\UniManage\\UniManage.csproj",
+              "RelativeToolTip": "UniManage\\UniManage.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-05-22T16:44:23.159Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

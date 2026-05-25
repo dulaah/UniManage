@@ -1,0 +1,134 @@
+﻿@model List<UniManage.Models.Course>
+@{
+    ViewData["Title"] = "Browse Courses"; ViewData["Active"] = "Courses";
+}
+
+<div class="page-header">
+    <h1>Browse Courses</h1>
+    <p class="text-muted">Find and enroll in available courses.</p>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3">
+        <i class="bi bi-exclamation-circle me-2"></i>@TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+{{-- Search Bar --}}
+<div class="card p-3 mb-4">
+    <form method="get" asp-action="Browse" class="d-flex gap-2">
+        <input type="text" name="search" value="@ViewBag.Search"
+               class="form-control" placeholder="Search by course name or code..." />
+        <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-search"></i>
+        </button>
+        @if (!string.IsNullOrEmpty(ViewBag.Search as string))
+        {
+            <a asp-action="Browse" class="btn btn-outline-secondary">Clear</a>
+        }
+    </form>
+</div>
+
+@{
+    var enrolledIds = (List<int>)ViewBag.EnrolledIds;
+}
+
+@if (!Model.Any())
+{
+    <div class="card p-5 text-center">
+        <i class="bi bi-search" style="font-size:3rem;color:#c7d2fe"></i>
+        <p class="text-muted mt-3">No courses found matching your search.</p>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var course in Model)
+        {
+            var isFull = course.Enrollments.Count >= course.MaxEnrollment;
+            var isEnrolled = enrolledIds.Contains(course.Id);
+            var spotsLeft = course.MaxEnrollment - course.Enrollments.Count;
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100" style="border-left: 4px solid #4f46e5;">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge" style="background:#ede9fe;color:#5b21b6">
+                                @course.Code
+                            </span>
+                            <span class="badge" style="background:#dbeafe;color:#1d4ed8">
+                                @course.Credits Credits
+                            </span>
+                        </div>
+                        <h5 class="fw-bold mt-2">@course.Title</h5>
+                        <p class="text-muted small">
+                            @course.Description?.Substring(0, Math.Min(80, course.Description?.Length ?? 0))...
+                        </p>
+
+                        <div class="d-flex gap-3 mb-3 small">
+                            <span><i class="bi bi-person me-1 text-primary"></i>@course.Lecturer?.FullName</span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(course.Prerequisite))
+                        {
+                            <div class="mb-2">
+                                <small class="text-warning">
+                                    <i class="bi bi-exclamation-triangle me-1"></i>
+                                    Requires: @course.Prerequisite
+                                </small>
+                            </div>
+                        }
+
+                        {{-- Enrollment Progress --}}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-muted">Enrollment</span>
+                                <span class="@(isFull ? "text-danger" : "text-success") fw-semibold">
+                                    @course.Enrollments.Count/@course.MaxEnrollment
+                                    @(isFull ? "(Full)" : $"({spotsLeft} left)")
+                                </span>
+                            </div>
+                            <div class="progress" style="height:6px;">
+                                <div class="progress-bar @(isFull ? "bg-danger" : "bg-success")"
+                                     style="width:@((course.Enrollments.Count * 100 / course.MaxEnrollment))%">
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (isEnrolled)
+                        {
+                            <button class="btn btn-success w-100" disabled>
+                                <i class="bi bi-check-circle me-2"></i>Enrolled
+                            </button>
+                        }
+                        else if (isFull)
+                        {
+                            <button class="btn btn-secondary w-100" disabled>
+                                <i class="bi bi-x-circle me-2"></i>Course Full
+                            </button>
+                        }
+                        else
+                        {
+                            <form asp-action="Enroll" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="courseId" value="@course.Id" />
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-plus-circle me-2"></i>Enroll Now
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

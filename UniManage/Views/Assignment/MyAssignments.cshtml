@@ -1,0 +1,134 @@
+﻿@model List<UniManage.Models.Assignment>
+@{
+    ViewData["Title"] = "My Assignments";
+    ViewData["Active"] = "Assignments";
+}
+
+<div class="page-header">
+    <h1>My Assignments</h1>
+    <p class="text-muted">@Model.Count assignment(s) across your enrolled courses.</p>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3">
+        <i class="bi bi-exclamation-circle me-2"></i>@TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="card p-5 text-center">
+        <i class="bi bi-clipboard" style="font-size:3rem;color:#c7d2fe"></i>
+        <p class="text-muted mt-3">No assignments yet. Enroll in courses to see assignments.</p>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var a in Model)
+        {
+            var submission = a.Submissions.FirstOrDefault();
+            var isPast = a.Deadline < DateTime.Now;
+            var daysLeft = (a.Deadline - DateTime.Now).Days;
+            var urgency = isPast ? "danger" : daysLeft <= 2 ? "danger" : daysLeft <= 7 ? "warning" : "success";
+            var borderColor = isPast ? "#ef4444" : daysLeft <= 7 ? "#f59e0b" : "#22c55e";
+            var shortDesc = a.Description != null ? a.Description.Substring(0, Math.Min(80, a.Description.Length)) : "";
+
+            <div class="col-md-6">
+                <div class="card h-100 p-4" style="border-left: 4px solid @borderColor">
+
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge" style="background:#ede9fe;color:#5b21b6">
+                            @a.Course?.Code
+                        </span>
+                        <span class="badge bg-@urgency">
+                            @(isPast ? "Overdue" : daysLeft + " days left")
+                        </span>
+                    </div>
+
+                    <h5 class="fw-bold">@a.Title</h5>
+                    <p class="text-muted small">@shortDesc...</p>
+
+                    <div class="row g-2 mb-3 small">
+                        <div class="col-6">
+                            <span class="text-muted">Course:</span>
+                            <span class="fw-semibold ms-1">@a.Course?.Title</span>
+                        </div>
+                        <div class="col-6">
+                            <span class="text-muted">Max marks:</span>
+                            <span class="fw-semibold ms-1">@a.MaxMarks</span>
+                        </div>
+                        <div class="col-12">
+                            <span class="text-muted">Deadline:</span>
+                            <span class="fw-semibold ms-1">@a.Deadline.ToString("dd MMM yyyy, HH:mm")</span>
+                        </div>
+                        @if (!string.IsNullOrEmpty(a.BriefFilePath))
+                        {
+                            <div class="col-12 mt-1">
+                                <a href="@a.BriefFilePath" target="_blank"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-file-earmark-arrow-down me-1"></i>
+                                    Download Brief: @a.BriefFileName
+                                </a>
+                            </div>
+                        }
+                    </div>
+
+                    @if (submission != null)
+                    {
+                        if (submission.IsGraded)
+                        {
+                            <div class="alert alert-success py-2 mb-3" style="font-size:0.82rem;">
+                                <i class="bi bi-check-circle me-1"></i>
+                                <strong>Graded: @submission.Grade / @a.MaxMarks</strong>
+                                @if (!string.IsNullOrEmpty(submission.Feedback))
+                                {
+                                    <div class="mt-1">Feedback: @submission.Feedback</div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info py-2 mb-3" style="font-size:0.82rem;">
+                                <i class="bi bi-clock-history me-1"></i>
+                                <strong>Submitted</strong> - awaiting grade
+                            </div>
+                        }
+                    }
+
+                    <div class="mt-auto">
+                        @if (submission != null)
+                        {
+                            <button class="btn btn-success w-100" disabled>
+                                <i class="bi bi-check-circle me-2"></i>Submitted
+                            </button>
+                        }
+                        else if (isPast)
+                        {
+                            <button class="btn btn-secondary w-100" disabled>
+                                <i class="bi bi-x-circle me-2"></i>Deadline Passed
+                            </button>
+                        }
+                        else
+                        {
+                            <a asp-action="Submit" asp-route-id="@a.Id"
+                               class="btn btn-primary w-100">
+                                <i class="bi bi-upload me-2"></i>Submit Assignment
+                            </a>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+}

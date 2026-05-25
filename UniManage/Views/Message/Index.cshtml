@@ -1,0 +1,141 @@
+﻿@{
+    ViewData["Title"] = "Messages";
+    ViewData["Active"] = "Messages";
+    var received = ViewBag.Received as List<UniManage.Models.Message>;
+    var sent = ViewBag.Sent as List<UniManage.Models.Message>;
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1>Messages</h1>
+        <p class="text-muted">
+            @ViewBag.UnreadCount unread message(s)
+        </p>
+    </div>
+    <a asp-action="Compose" class="btn btn-primary">
+        <i class="bi bi-pencil-square me-2"></i>Compose
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<ul class="nav nav-tabs mb-4" id="msgTabs">
+    <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="tab" href="#inbox">
+            <i class="bi bi-inbox me-1"></i>Inbox
+            @if (ViewBag.UnreadCount > 0)
+            {
+                <span class="badge bg-danger ms-1">@ViewBag.UnreadCount</span>
+            }
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#sentbox">
+            <i class="bi bi-send me-1"></i>Sent
+        </a>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="inbox">
+        <div class="card">
+            <div class="card-body p-0">
+                @if (received == null || !received.Any())
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox" style="font-size:3rem;color:#c7d2fe"></i>
+                        <p class="text-muted mt-3">Your inbox is empty.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var m in received)
+                    {
+                        <div class="d-flex align-items-center gap-3 p-3 border-bottom
+                                    @(!m.IsRead ? "fw-semibold" : "")"
+                             style="@(!m.IsRead ? "background:#f5f3ff;" : "")">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:40px;height:40px;background:#ede9fe;color:#5b21b6;
+                                        flex-shrink:0;font-weight:700;">
+                                @m.Sender?.FullName?.Substring(0, 1).ToUpper()
+                            </div>
+                            <div class="flex-grow-1 overflow-hidden">
+                                <div class="d-flex justify-content-between">
+                                    <span>@m.Sender?.FullName</span>
+                                    <small class="text-muted">
+                                        @m.SentAt.ToString("dd MMM, HH:mm")
+                                    </small>
+                                </div>
+                                <div class="text-truncate small @(!m.IsRead ? "" : "text-muted")">
+                                    <strong>@m.Subject</strong> - @m.Body
+                                </div>
+                            </div>
+                            <div class="d-flex gap-1">
+                                <a asp-action="Read" asp-route-id="@m.Id"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <form asp-action="Delete" method="post"
+                                      onsubmit="return confirm('Delete this message?')">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@m.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="sentbox">
+        <div class="card">
+            <div class="card-body p-0">
+                @if (sent == null || !sent.Any())
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-send" style="font-size:3rem;color:#c7d2fe"></i>
+                        <p class="text-muted mt-3">No sent messages yet.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var m in sent)
+                    {
+                        <div class="d-flex align-items-center gap-3 p-3 border-bottom">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:40px;height:40px;background:#d1fae5;color:#065f46;
+                                        flex-shrink:0;font-weight:700;">
+                                <i class="bi bi-send"></i>
+                            </div>
+                            <div class="flex-grow-1 overflow-hidden">
+                                <div class="d-flex justify-content-between">
+                                    <span>To: <strong>@m.Receiver?.FullName</strong></span>
+                                    <small class="text-muted">
+                                        @m.SentAt.ToString("dd MMM, HH:mm")
+                                    </small>
+                                </div>
+                                <div class="text-truncate small text-muted">
+                                    <strong>@m.Subject</strong> - @m.Body
+                                </div>
+                            </div>
+                            <a asp-action="Read" asp-route-id="@m.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+﻿@model UniManage.Models.Assignment
+@{
+    ViewData["Title"] = "Create Assignment"; ViewData["Active"] = "Assignments";
+}
+
+<div class="page-header">
+    <h1>Create Assignment</h1>
+    <p class="text-muted">Set a new assignment for your students.</p>
+</div>
+@* assigment creating funtcion *@
+<div class="row">
+    <div class="col-md-7">
+        <div class="card p-4">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Assignment Title</label>
+                    <input asp-for="Title" class="form-control"
+                           placeholder="e.g. Week 3 Lab Report" />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Description / Instructions</label>
+                    <textarea asp-for="Description" class="form-control" rows="4"
+                              placeholder="Describe what students need to submit..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Course</label>
+                    <select asp-for="CourseId" asp-items="ViewBag.Courses" class="form-select">
+                        <option value="">-- Select Course --</option>
+                    </select>
+                    <span asp-validation-for="CourseId" class="text-danger small"></span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Deadline</label>
+                        <input asp-for="Deadline" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="Deadline" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Maximum Marks</label>
+                        <input asp-for="MaxMarks" type="number" class="form-control"
+                               min="1" max="100" value="100" />
+                        <span asp-validation-for="MaxMarks" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Assignment Brief / Question Paper
+                        <span class="text-muted small">(optional — PDF, DOCX, etc.)</span>
+                    </label>
+                    <input name="briefFile" type="file" class="form-control" />
+                    <small class="text-muted">
+                        Upload the assignment question paper so students can download it.
+                    </small>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-plus-circle me-2"></i>Create Assignment
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    @* <div class="col-md-5"> *@
+    @*     <div class="card p-4" style="background:#f5f3ff;border:none;"> *@
+    @*         <h6 class="fw-bold" style="color:#4f46e5">Tips</h6> *@
+    @*         <ul class="text-muted small ps-3"> *@
+    @*             <li>Set a clear deadline so students know when to submit</li> *@
+    @*             <li>Describe exactly what format submissions should be in</li> *@
+    @*             <li>Students will upload files for their submission</li> *@
+    @*             <li>You can grade each submission individually after the deadline</li> *@
+    @*         </ul> *@
+    @*     </div> *@
+    @* </div> *@
+</div>

@@ -1,0 +1,45 @@
+﻿@model List<UniManage.Models.Enrollment>
+@{
+    ViewData["Title"] = "All Enrollments"; ViewData["Active"] = "Courses";
+}
+
+<div class="page-header">
+    <h1>All Enrollments</h1>
+    <p class="text-muted">@Model.Count total enrollment(s)</p>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead style="background:#f8f7ff;">
+                    <tr>
+                        <th class="ps-4">Student</th>
+                        <th>Course</th>
+                        <th>Enrolled On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-semibold">@e.Student?.FullName</div>
+                                <small class="text-muted">@e.Student?.Email</small>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@e.Course?.Title</div>
+                                <small class="text-muted">@e.Course?.Code</small>
+                            </td>
+                            <td>@e.EnrolledAt.ToString("dd MMM yyyy")</td>
+                            <td>
+                                <span class="badge bg-success">@e.Status</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

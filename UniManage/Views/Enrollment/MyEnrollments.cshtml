@@ -1,0 +1,102 @@
+﻿@model List<UniManage.Models.Enrollment>
+@{
+    ViewData["Title"] = "My Enrollments"; ViewData["Active"] = "MyEnrollments";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1>My Enrollments</h1>
+        <p class="text-muted">@Model.Count course(s) enrolled</p>
+    </div>
+    <a asp-action="Browse" class="btn btn-primary">
+        <i class="bi bi-search me-2"></i>Browse More Courses
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="card p-5 text-center">
+        <i class="bi bi-journal-x" style="font-size:3rem;color:#c7d2fe"></i>
+        <p class="text-muted mt-3">You haven't enrolled in any courses yet.</p>
+        <a asp-action="Browse" class="btn btn-primary mt-2">Browse Courses</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var e in Model)
+        {
+            var assignmentCount = e.Course?.Assignments.Count ?? 0;
+            var upcoming = e.Course?.Assignments
+            .Where(a => a.Deadline >= DateTime.Now)
+            .OrderBy(a => a.Deadline)
+            .FirstOrDefault();
+
+            <div class="col-md-6">
+                <div class="card h-100 p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="badge mb-2" style="background:#ede9fe;color:#5b21b6">
+                                @e.Course?.Code
+                            </span>
+                            <h5 class="fw-bold">@e.Course?.Title</h5>
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>@e.Course?.Lecturer?.FullName
+                            </small>
+                        </div>
+                        <span class="badge bg-success">@e.Status</span>
+                    </div>
+
+                    <hr />
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <small class="text-muted d-block">Enrolled on</small>
+                            <span class="fw-semibold small">@e.EnrolledAt.ToString("dd MMM yyyy")</span>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">Assignments</small>
+                            <span class="fw-semibold small">@assignmentCount total</span>
+                        </div>
+                    </div>
+
+                    @if (upcoming != null)
+                    {
+                        var daysLeft = (upcoming.Deadline - DateTime.Now).Days;
+                        <div class="alert py-2 mb-3 @(daysLeft <= 2 ? "alert-danger" : "alert-warning")"
+                             style="font-size:0.82rem;">
+                            <i class="bi bi-alarm me-1"></i>
+                            Next deadline: <strong>@upcoming.Title</strong>
+                            — @upcoming.Deadline.ToString("dd MMM")
+                            (@daysLeft days left)
+                        </div>
+                    }
+
+                    <div class="d-flex gap-2 mt-auto">
+                        <a asp-controller="Course" asp-action="Details"
+                           asp-route-id="@e.CourseId"
+                           class="btn btn-sm btn-outline-primary flex-grow-1">
+                            <i class="bi bi-eye me-1"></i>View Course
+                        </a>
+                        <form asp-action="Drop" method="post"
+                              onsubmit="return confirm('Are you sure you want to drop this course?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="enrollmentId" value="@e.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-x-circle"></i> Drop
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

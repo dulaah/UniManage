@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Student Dashboard"; ViewData["Active"] = "Dashboard";
+}
+<div class="page-header">
+    <h1>Welcome, @ViewBag.UserName 🎓</h1>
+    <p class="text-muted">Track your courses, assignments and grades.</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon" style="background:#ede9fe;color:#7c3aed"><i class="bi bi-journal-check"></i></div>
+                <div>
+                    <div class="value">@(((List<UniManage.Models.Enrollment>)ViewBag.Enrollments).Count)</div>
+                    <div class="label">Enrolled Courses</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon" style="background:#fef3c7;color:#92400e"><i class="bi bi-alarm-fill"></i></div>
+                <div>
+                    <div class="value">@(((List<UniManage.Models.Assignment>)ViewBag.Deadlines).Count)</div>
+                    <div class="label">Upcoming Deadlines</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon" style="background:#d1fae5;color:#065f46"><i class="bi bi-mortarboard-fill"></i></div>
+                <div>
+                    <div class="value">Active</div>
+                    <div class="label">Account Status</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">Upcoming Deadlines</h5>
+            @{
+                var deadlines = (List<UniManage.Models.Assignment>)ViewBag.Deadlines;
+            }
+            @if (deadlines.Count == 0)
+            {
+                <p class="text-muted">No upcoming deadlines.</p>
+            }
+            else
+            {
+                @foreach (var d in deadlines)
+                {
+                    var daysLeft = (d.Deadline - DateTime.Now).Days;
+                    var urgency = daysLeft <= 2 ? "danger" : daysLeft <= 7 ? "warning" : "success";
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <div>
+                            <div class="fw-semibold">@d.Title</div>
+                            <small class="text-muted">@d.Course?.Title</small>
+                        </div>
+                        <span class="badge bg-@urgency">@d.Deadline.ToString("dd MMM")</span>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">Quick Actions</h5>
+            <div class="d-grid gap-2">
+                <a asp-controller="Enrollment" asp-action="Browse" class="btn btn-primary">
+                    <i class="bi bi-search me-2"></i>Browse Courses
+                </a>
+                <a asp-controller="Assignment" asp-action="MyAssignments" class="btn btn-outline-secondary">
+                    <i class="bi bi-clipboard me-2"></i>My Assignments
+                </a>
+                <a asp-controller="Message" asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-chat me-2"></i>Messages
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

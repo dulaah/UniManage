@@ -1,0 +1,347 @@
+﻿@{
+    ViewData["Title"] = "Lecturer Report";
+    ViewData["Active"] = "Reports";
+    var reportData = ViewBag.ReportData as dynamic;
+}
+
+@* Print styles *@
+<style>
+    @@media print {
+        .sidebar, .no-print { display: none !important; }
+        .main-content { margin-left: 0 !important; padding: 10px !important; }
+        .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+        .page-break { page-break-before: always; }
+        body { font-size: 12px; }
+        .print-header { display: block !important; }
+    }
+    .print-header { display: none; }
+    .grade-bar { height: 8px; border-radius: 4px; background: #e5e7eb; overflow: hidden; }
+    .grade-bar-fill { height: 100%; border-radius: 4px; background: #4f46e5; }
+    .stat-pill { display: inline-flex; align-items: center; gap: 6px;
+                 padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+</style>
+
+@* Print Header (only shows when printing) *@
+<div class="print-header mb-4">
+    <h2 style="color:#1e1b4b;margin:0">UniManage — Lecturer Performance Report</h2>
+    <p style="color:#6b7280;margin:4px 0 0">
+        Lecturer: <strong>@ViewBag.LecturerName</strong> |
+        Generated: @ViewBag.GeneratedAt
+    </p>
+    <hr />
+</div>
+
+@* Page Header *@
+<div class="page-header d-flex justify-content-between align-items-start no-print">
+    <div>
+        <h1>Full Report</h1>
+        <p class="text-muted">
+            Generated: <strong>@ViewBag.GeneratedAt</strong> |
+            Lecturer: <strong>@ViewBag.LecturerName</strong>
+        </p>
+    </div>
+    <button onclick="window.print()" class="btn btn-primary no-print">
+        <i class="bi bi-printer me-2"></i>Print / Save as PDF
+    </button>
+</div>
+
+@if (reportData == null || reportData.Count == 0)
+{
+    <div class="card p-5 text-center">
+        <i class="bi bi-bar-chart" style="font-size:3rem;color:#c7d2fe"></i>
+        <p class="text-muted mt-3">No courses or assignments found. Create assignments first.</p>
+    </div>
+}
+else
+{
+    int courseIndex = 0;
+    foreach (var course in reportData)
+    {
+        courseIndex++;
+        <div class="@(courseIndex > 1 ? "page-break" : "") mb-5">
+
+            @* Course Header Card *@
+            <div class="card p-4 mb-4" style="border-left: 5px solid #4f46e5;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge mb-2"
+                              style="background:#ede9fe;color:#5b21b6;font-size:0.85rem">
+                            @course.CourseCode
+                        </span>
+                        <h4 class="fw-bold mb-1">@course.CourseTitle</h4>
+                        <p class="text-muted mb-0">
+                            <i class="bi bi-people me-1"></i>
+                            @course.TotalEnrolled / @course.MaxEnrollment students enrolled
+                        </p>
+                    </div>
+                    <div class="text-end">
+                        <div class="fw-bold fs-3" style="color:#4f46e5">
+                            @course.Assignments.Count
+                        </div>
+                        <small class="text-muted">Assignments</small>
+                    </div>
+                </div>
+            </div>
+
+            @* Assignment Reports *@
+            @if (course.Assignments.Count == 0)
+            {
+                <div class="card p-4 text-center text-muted mb-4">
+                    No assignments created for this course yet.
+                </div>
+            }
+            else
+            {
+                foreach (var assignment in course.Assignments)
+                {
+                    var submitRate = assignment.TotalEnrolled > 0
+                        ? (int)Math.Round((double)assignment.TotalSubmitted
+                          / assignment.TotalEnrolled * 100)
+                        : 0;
+
+                    <div class="card mb-4">
+                        @* Assignment Header *@
+                        <div class="p-4 border-bottom"
+                             style="background:linear-gradient(to right,#f5f3ff,#fff)">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="fw-bold mb-1">@assignment.Title</h5>
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar me-1"></i>
+                                        Deadline: @assignment.Deadline.ToString("dd MMM yyyy, HH:mm")
+                                        |
+                                        Max marks: @assignment.MaxMarks
+                                    </small>
+                                </div>
+                                <div>
+                                    @if (assignment.Deadline < DateTime.Now)
+                                    {
+                                        <span class="badge bg-secondary">Closed</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Open</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4">
+                            @* Stats Row *@
+                            <div class="row g-3 mb-4">
+                                <div class="col-6 col-md-3">
+                                    <div class="text-center p-3 rounded-3"
+                                         style="background:#f5f3ff;">
+                                        <div class="fw-bold fs-4" style="color:#4f46e5">
+                                            @assignment.TotalSubmitted
+                                        </div>
+                                        <small class="text-muted">Submitted</small>
+                                        <div class="mt-1">
+                                            <div class="grade-bar">
+                                                <div class="grade-bar-fill"
+                                                     style="width:@submitRate%;background:#4f46e5">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted">@submitRate% of class</small>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="text-center p-3 rounded-3"
+                                         style="background:#f0fdf4;">
+                                        <div class="fw-bold fs-4" style="color:#16a34a">
+                                            @assignment.TotalGraded
+                                        </div>
+                                        <small class="text-muted">Graded</small>
+                                        <div class="mt-2">
+                                            <span class="stat-pill"
+                                                  style="background:#dcfce7;color:#15803d">
+                                                @assignment.PassRate% pass rate
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="text-center p-3 rounded-3"
+                                         style="background:#fef3c7;">
+                                        <div class="fw-bold fs-4" style="color:#b45309">
+                                            @assignment.AverageGrade
+                                        </div>
+                                        <small class="text-muted">Average grade</small>
+                                        <div class="mt-1">
+                                            <div class="grade-bar">
+                                                <div class="grade-bar-fill"
+                                                     style="width:@(assignment.MaxMarks > 0 ? (int)(assignment.AverageGrade / assignment.MaxMarks * 100) : 0)%;background:#f59e0b">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted">out of @assignment.MaxMarks</small>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="text-center p-3 rounded-3"
+                                         style="background:#fef2f2;">
+                                        <div class="fw-bold fs-4" style="color:#dc2626">
+                                            @assignment.NotSubmitted
+                                        </div>
+                                        <small class="text-muted">Not submitted</small>
+                                        <div class="mt-2">
+                                            @if (assignment.NotSubmitted > 0)
+                                            {
+                                                <span class="stat-pill"
+                                                      style="background:#fee2e2;color:#991b1b">
+                                                    Needs follow-up
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="stat-pill"
+                                                      style="background:#dcfce7;color:#15803d">
+                                                    All submitted
+                                                </span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* Grade range bar *@
+                            @if (assignment.TotalGraded > 0)
+                            {
+                                <div class="mb-4 p-3 rounded-3"
+                                     style="background:#f8f9fa;">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <small class="text-muted fw-semibold">Grade Range</small>
+                                        <small class="text-muted">
+                                            Lowest: <strong>@assignment.LowestGrade</strong> |
+                                            Highest: <strong>@assignment.HighestGrade</strong> |
+                                            Average: <strong>@assignment.AverageGrade</strong>
+                                        </small>
+                                    </div>
+                                    <div class="position-relative" style="height:12px;background:#e5e7eb;border-radius:6px;">
+                                        @{
+                                            var lowPct = assignment.MaxMarks > 0
+                                                ? (int)(assignment.LowestGrade / assignment.MaxMarks * 100)
+                                                : 0;
+                                            var highPct = assignment.MaxMarks > 0
+                                                ? (int)(assignment.HighestGrade / assignment.MaxMarks * 100)
+                                                : 0;
+                                            var avgPct = assignment.MaxMarks > 0
+                                                ? (int)(assignment.AverageGrade / assignment.MaxMarks * 100)
+                                                : 0;
+                                        }
+                                        <div style="position:absolute;left:@lowPct%;width:@(highPct-lowPct)%;height:100%;background:#818cf8;border-radius:6px;"></div>
+                                        <div style="position:absolute;left:@avgPct%;transform:translateX(-50%);width:4px;height:100%;background:#4f46e5;border-radius:2px;"></div>
+                                    </div>
+                                    <div class="d-flex justify-content-between mt-1">
+                                        <small class="text-muted">0</small>
+                                        <small class="text-muted">@assignment.MaxMarks</small>
+                                    </div>
+                                </div>
+                            }
+
+                            @* Student Grade Table *@
+                            <h6 class="fw-bold mb-3">
+                                <i class="bi bi-people me-2 text-primary"></i>
+                                Student Breakdown
+                            </h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover">
+                                    <thead style="background:#f8f7ff;">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Student</th>
+                                            <th>Email</th>
+                                            <th>Status</th>
+                                            <th>Grade</th>
+                                            <th>Feedback</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            int rowNum = 1;
+                                        }
+                                        @foreach (var sg in assignment.StudentGrades)
+                                        {
+                                            <tr>
+                                                <td class="text-muted">@rowNum</td>
+                                                <td class="fw-semibold">@sg.StudentName</td>
+                                                <td class="text-muted small">@sg.StudentEmail</td>
+                                                <td>
+                                                    @if (sg.Submission == null)
+                                                    {
+                                                        <span class="badge"
+                                                              style="background:#fee2e2;color:#991b1b">
+                                                            Not submitted
+                                                        </span>
+                                                    }
+                                                    else if (!sg.Submission.IsGraded)
+                                                    {
+                                                        <span class="badge"
+                                                              style="background:#fef3c7;color:#92400e">
+                                                            Submitted
+                                                        </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge"
+                                                              style="background:#d1fae5;color:#065f46">
+                                                            Graded
+                                                        </span>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    @if (sg.Submission != null && sg.Submission.IsGraded)
+                                                    {
+                                                        var gradeVal = sg.Submission.Grade ?? 0;
+                                                        var gradeColor = gradeVal >= assignment.MaxMarks * 0.7
+                                                            ? "#16a34a"
+                                                            : gradeVal >= assignment.MaxMarks * 0.4
+                                                            ? "#b45309"
+                                                            : "#dc2626";
+                                                        <strong style="color:@gradeColor">
+                                                            @gradeVal / @assignment.MaxMarks
+                                                        </strong>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text-muted">—</span>
+                                                    }
+                                                </td>
+                                                <td class="small text-muted">
+                                                    @{
+                                                        if (sg.Submission != null && !string.IsNullOrEmpty(sg.Submission.Feedback))
+                                                        {
+                                                            var fb = sg.Submission.Feedback;
+                                                            var shortFb = fb.Length > 40 ? fb.Substring(0, 40) + "..." : fb;
+                                                            <text>@shortFb</text>
+                                                        }
+                                                        else
+                                                        {
+                                                            <text>—</text>
+                                                        }
+                                                    }
+                                                </td>
+                                            </tr>
+                                            rowNum++;
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    }
+
+    @* Footer *@
+    <div class="card p-3 text-center mt-4"
+         style="background:#f5f3ff;border:none;">
+        <small class="text-muted">
+            UniManage Report — Generated by @ViewBag.LecturerName
+            on @ViewBag.GeneratedAt
+        </small>
+    </div>
+}

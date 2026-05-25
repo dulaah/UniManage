@@ -1,0 +1,71 @@
+﻿@model UniManage.Models.Submission
+@{
+    ViewData["Title"] = "Grade Submission"; ViewData["Active"] = "Assignments";
+}
+
+<div class="page-header">
+    <h1>Grade Submission</h1>
+    <p class="text-muted">Review and grade @Model.Student?.FullName's submission.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card p-4">
+            <div class="mb-4 p-3 rounded-3" style="background:#f5f3ff;">
+                <h6 class="fw-bold" style="color:#4f46e5">Submission Info</h6>
+                <div class="row g-2 small">
+                    <div class="col-6">
+                        <span class="text-muted">Student:</span>
+                        <span class="fw-semibold ms-1">@Model.Student?.FullName</span>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Assignment:</span>
+                        <span class="fw-semibold ms-1">@Model.Assignment?.Title</span>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Submitted:</span>
+                        <span class="fw-semibold ms-1">
+                            @Model.SubmittedAt.ToString("dd MMM yyyy HH:mm")
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Max Marks:</span>
+                        <span class="fw-semibold ms-1">@Model.Assignment?.MaxMarks</span>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="@Model.FilePath" target="_blank" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-download me-1"></i>Download: @Model.OriginalFileName
+                    </a>
+                </div>
+            </div>
+
+            <form asp-action="Grade" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="submissionId" value="@Model.Id" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Grade (out of @Model.Assignment?.MaxMarks)
+                    </label>
+                    <input name="gradeValue" type="number" class="form-control"
+                           min="0" max="@Model.Assignment?.MaxMarks"
+                           value="@(Model.Grade ?? 0)" required />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Feedback to Student</label>
+                    <textarea name="feedback" class="form-control" rows="4"
+                              placeholder="Write your feedback here...">@Model.Feedback</textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-save me-2"></i>Save Grade
+                    </button>
+                    <a asp-action="Details" asp-route-id="@Model.AssignmentId"
+                       class="btn btn-outline-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

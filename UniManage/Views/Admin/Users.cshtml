@@ -1,0 +1,91 @@
+﻿@model List<UniManage.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Manage Users";
+    ViewData["Active"] = "Users";
+    var userRoles = ViewBag.UserRoles as Dictionary<string, string>;
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1>Manage Users</h1>
+        <p class="text-muted">@Model.Count registered user(s)</p>
+    </div>
+    <a asp-controller="Account" asp-action="Register" class="btn btn-primary">
+        <i class="bi bi-person-plus me-2"></i>Add User
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead style="background:#f8f7ff;">
+                    <tr>
+                        <th class="ps-4">Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Joined</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        var role = userRoles != null && userRoles.ContainsKey(user.Id)
+                        ? userRoles[user.Id] : "None";
+                        var badgeStyle = role == "Admin"
+                        ? "background:#dbeafe;color:#1d4ed8"
+                        : role == "Lecturer"
+                        ? "background:#d1fae5;color:#065f46"
+                        : "background:#ede9fe;color:#5b21b6";
+
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle d-flex align-items-center
+                                                justify-content-center"
+                                         style="width:34px;height:34px;background:#ede9fe;
+                                                color:#5b21b6;font-weight:700;font-size:0.85rem;
+                                                flex-shrink:0;">
+                                        @user.FullName?.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <span class="fw-semibold">@user.FullName</span>
+                                </div>
+                            </td>
+                            <td>@user.Email</td>
+                            <td>
+                                <span class="badge" style="@badgeStyle">@role</span>
+                            </td>
+                            <td>@user.CreatedAt.ToString("dd MMM yyyy")</td>
+                            <td>
+                                @if (role != "Admin")
+                                {
+                                    <form asp-action="DeleteUser" method="post" class="d-inline"
+                                          onsubmit="return confirm('Delete user @user.FullName?')">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Protected</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

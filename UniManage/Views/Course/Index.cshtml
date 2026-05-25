@@ -1,0 +1,109 @@
+﻿@model List<UniManage.Models.Course>
+@{
+    ViewData["Title"] = "Courses"; ViewData["Active"] = "Courses";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1>Course Management</h1>
+        <p class="text-muted">@Model.Count course(s) total</p>
+    </div>
+    @if (ViewBag.IsAdmin == true)
+    {
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>Add Course
+        </a>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (Model.Count == 0)
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-book" style="font-size:3rem;color:#c7d2fe"></i>
+                <p class="text-muted mt-3">No courses yet. Click "Add Course" to create one.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead style="background:#f8f7ff;">
+                        <tr>
+                            <th class="ps-4">Code</th>
+                            <th>Title</th>
+                            <th>Lecturer</th>
+                            <th>Credits</th>
+                            <th>Enrolled</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var course in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <span class="badge" style="background:#ede9fe;color:#5b21b6;font-size:0.8rem">
+                                        @course.Code
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">@course.Title</div>
+                                    <small class="text-muted">@course.Description?.Substring(0, Math.Min(50, course.Description.Length))...</small>
+                                </td>
+                                <td>@course.Lecturer?.FullName</td>
+                                <td><span class="badge bg-light text-dark">@course.Credits cr</span></td>
+                                <td>
+                                    <span class="@(course.Enrollments.Count >= course.MaxEnrollment ? "text-danger" : "text-success") fw-semibold">
+                                        @course.Enrollments.Count/@course.MaxEnrollment
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (course.IsActive)
+                                    {
+                                        <span class="badge" style="background:#d1fae5;color:#065f46">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge" style="background:#fee2e2;color:#991b1b">Inactive</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@course.Id"
+                                       class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    @if (ViewBag.IsAdmin == true)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@course.Id"
+                                           class="btn btn-sm btn-outline-secondary me-1">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@course.Id"
+                                              method="post" class="d-inline"
+                                              onsubmit="return confirm('Delete this course?')">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,152 @@
+﻿@model UniManage.Models.Assignment
+@{
+    ViewData["Title"] = "Assignment Details";
+    ViewData["Active"] = "Assignments";
+}
+
+<div class="page-header d-flex justify-content-between align-items-start">
+    <div>
+        <h1>@Model.Title</h1>
+        <span class="badge me-2" style="background:#ede9fe;color:#5b21b6">
+            @Model.Course?.Code
+        </span>
+        <span class="badge @(Model.Deadline < DateTime.Now ? "bg-danger" : "bg-success")">
+            Due: @Model.Deadline.ToString("dd MMM yyyy HH:mm")
+        </span>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+
+        <div class="card p-4 mb-4">
+            <h6 class="fw-bold text-muted mb-3">ASSIGNMENT INFO</h6>
+            <div class="mb-2">
+                <small class="text-muted">Course</small>
+                <div class="fw-semibold">@Model.Course?.Title</div>
+            </div>
+            <div class="mb-2">
+                <small class="text-muted">Max Marks</small>
+                <div class="fw-semibold">@Model.MaxMarks</div>
+            </div>
+            <div class="mb-2">
+                <small class="text-muted">Total Submissions</small>
+                <div class="fw-semibold">@Model.Submissions.Count</div>
+            </div>
+            <div class="mb-2">
+                <small class="text-muted">Graded</small>
+                <div class="fw-semibold text-success">
+                    @Model.Submissions.Count(s => s.IsGraded) / @Model.Submissions.Count
+                </div>
+            </div>
+            <div class="mb-2">
+                <small class="text-muted">Assignment Brief</small>
+                <div class="mt-1">
+                    @if (!string.IsNullOrEmpty(Model.BriefFilePath))
+                    {
+                        <a href="@Model.BriefFilePath" target="_blank"
+                           class="btn btn-sm btn-outline-primary w-100">
+                            <i class="bi bi-file-earmark-arrow-down me-1"></i>
+                            Download Brief
+                        </a>
+                        <small class="text-muted d-block mt-1">@Model.BriefFileName</small>
+                    }
+                    else
+                    {
+                        <span class="text-muted small">No brief uploaded</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-4" style="background:#f5f3ff;border:none;">
+            <h6 class="fw-bold" style="color:#4f46e5">Instructions</h6>
+            <p class="text-muted small mb-0">@Model.Description</p>
+        </div>
+
+    </div>
+
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">
+                Submissions
+                <span class="badge bg-primary ms-2">@Model.Submissions.Count</span>
+            </h5>
+            @if (!Model.Submissions.Any())
+            {
+                <p class="text-muted">No submissions yet.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Student</th>
+                                <th>Submitted</th>
+                                <th>File</th>
+                                <th>Grade</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var s in Model.Submissions)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@s.Student?.FullName</div>
+                                        <small class="text-muted">@s.Student?.Email</small>
+                                    </td>
+                                    <td>@s.SubmittedAt.ToString("dd MMM HH:mm")</td>
+                                    <td>
+                                        @{
+                                            var fname = s.OriginalFileName ?? "file";
+                                            var shortName = fname.Length > 15
+                                            ? fname.Substring(0, 15) + "..."
+                                            : fname;
+                                        }
+                                        <a href="@s.FilePath" target="_blank"
+                                           class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-download me-1"></i>
+                                            @shortName
+                                        </a>
+                                    </td>
+                                    <td>
+                                        @if (s.IsGraded)
+                                        {
+                                            <span class="badge bg-success fs-6">
+                                                @s.Grade / @Model.MaxMarks
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a asp-action="Grade" asp-route-submissionId="@s.Id"
+                                           class="btn btn-sm btn-primary">
+                                            <i class="bi bi-pencil-square me-1"></i>
+                                            @(s.IsGraded ? "Edit Grade" : "Grade")
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

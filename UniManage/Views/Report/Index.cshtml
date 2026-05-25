@@ -1,0 +1,147 @@
+﻿@{
+    ViewData["Title"] = "Reports & Analytics";
+    ViewData["Active"] = "Reports";
+}
+
+<div class="page-header">
+    <h1>Reports & Analytics</h1>
+    <p class="text-muted">Overview of system performance and statistics.</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon" style="background:#ede9fe;color:#7c3aed">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                    <div class="value">@ViewBag.TotalStudents</div>
+                    <div class="label">Total Students</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon" style="background:#dbeafe;color:#1d4ed8">
+                    <i class="bi bi-book-fill"></i>
+                </div>
+                <div>
+                    <div class="value">@ViewBag.TotalCourses</div>
+                    <div class="label">Active Courses</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon" style="background:#d1fae5;color:#065f46">
+                    <i class="bi bi-clipboard-check-fill"></i>
+                </div>
+                <div>
+                    <div class="value">@ViewBag.TotalSubmissions</div>
+                    <div class="label">Graded Submissions</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon" style="background:#fef3c7;color:#92400e">
+                    <i class="bi bi-star-fill"></i>
+                </div>
+                <div>
+                    <div class="value">@ViewBag.AvgGrade</div>
+                    <div class="label">Average Grade</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-bar-chart me-2 text-primary"></i>Course Popularity
+            </h5>
+            @{
+                var courseStats = ViewBag.CourseStats as dynamic;
+            }
+            @if (courseStats != null)
+            {
+                foreach (var c in courseStats)
+                {
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold small">
+                                @c.Title
+                                <span class="text-muted">(@c.Code)</span>
+                            </span>
+                            <span class="small text-muted">
+                                @c.Enrolled / @c.Max students
+                            </span>
+                        </div>
+                        <div class="progress" style="height:10px;border-radius:6px;">
+                            <div class="progress-bar"
+                                 style="width:@(c.Percentage)%;background:#4f46e5;border-radius:6px;">
+                            </div>
+                        </div>
+                        <small class="text-muted">
+                            Lecturer: @c.Lecturer - @c.Percentage% full
+                        </small>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No course data available.</p>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-trophy me-2 text-warning"></i>Student Performance
+            </h5>
+            @{
+                var studentPerf = ViewBag.StudentPerformance as dynamic;
+            }
+            @if (studentPerf != null)
+            {
+                int rank = 1;
+                foreach (var s in studentPerf)
+                {
+                    var medalColor = rank == 1 ? "#f59e0b" :
+                    rank == 2 ? "#9ca3af" :
+                    rank == 3 ? "#b45309" : "#4f46e5";
+                    <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                        <div class="fw-bold" style="color:@medalColor;width:24px;">
+                            #@rank
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold">@s.StudentName</div>
+                            <small class="text-muted">@s.Submissions submission(s)</small>
+                        </div>
+                        <div class="text-end">
+                            <div class="fw-bold" style="color:#4f46e5">@s.AvgGrade</div>
+                            <small class="text-muted">avg marks</small>
+                        </div>
+                    </div>
+                    rank++;
+                }
+            }
+            else
+            {
+                <p class="text-muted">No graded submissions yet.</p>
+            }
+        </div>
+    </div>
+
+</div>
